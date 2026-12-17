@@ -36,8 +36,3 @@ Route::middleware(['auth'])->group(function () {
 });
 
 Route::get('/pokemons', [PokemonController::class, 'index'])->name('pokemons.index');
-
-Route::middleware('auth')->group(function () {
-    Route::resource('pokemons', PokemonController::class)
-        ->only(['create', 'store', 'edit', 'update', 'destroy']);
-});

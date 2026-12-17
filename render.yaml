@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: pokedex-laravel
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    autoDeploy: true

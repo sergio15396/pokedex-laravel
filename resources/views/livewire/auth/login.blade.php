@@ -5,11 +5,6 @@
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
 
-        <!-- Cuenta de demostración -->
-        <div class="rounded-lg border border-zinc-200 dark:border-zinc-700 px-4 py-3 text-sm text-center text-zinc-600 dark:text-zinc-300">
-            Demo: <strong>demo@pokedex.test</strong> / <strong>demo1234</strong>
-        </div>
-
         <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-6">
             @csrf
 

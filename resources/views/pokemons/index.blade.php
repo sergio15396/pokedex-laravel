@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokédex · Laravel</title>
-    <meta name="description" content="Pokédex hecha con Laravel: listado con filtros por tipo y evolución, búsqueda y gestión completa (altas, ediciones y bajas).">
+    <meta name="description" content="Pokédex hecha con Laravel: listado con filtros por tipo y evolución, y búsqueda por nombre. Datos de la PokeAPI.">
     <link rel="icon" href="/favicon.ico">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -30,11 +30,6 @@
     }; ?>
     <?php $types = ['fire' => 'Fuego', 'water' => 'Agua', 'grass' => 'Planta', 'electric' => 'Eléctrico', 'dragon' => 'Dragón', 'fairy' => 'Hada', 'normal' => 'Normal']; ?>
 
-    <?php if (session('status')): ?>
-        <div role="status" class="mb-6 rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-emerald-200">
-            <?= e(session('status')) ?>
-        </div>
-    <?php endif; ?>
 
     <div class="mb-6 flex flex-wrap items-center gap-3">
         <form method="GET" action="<?= e($baseUrl) ?>" class="flex items-center gap-2" role="search">
@@ -47,17 +42,6 @@
             <button class="rounded bg-white/10 px-3 py-1.5 text-sm hover:bg-white/20">Buscar</button>
         </form>
 
-        <div class="ml-auto flex items-center gap-3">
-            <?php if (auth()->check()): ?>
-                <a href="<?= e(route('pokemons.create')) ?>" class="rounded bg-emerald-600 px-3 py-1.5 text-sm font-medium hover:bg-emerald-500">+ Añadir Pokémon</a>
-                <form method="POST" action="<?= e(route('logout')) ?>">
-                    <?= csrf_field() ?>
-                    <button class="text-sm text-blue-300 hover:text-blue-200">Cerrar sesión</button>
-                </form>
-            <?php else: ?>
-                <a href="<?= e(route('login')) ?>" class="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium hover:bg-blue-500">Iniciar sesión para editar</a>
-            <?php endif; ?>
-        </div>
     </div>
 
     <nav aria-label="Filtros" class="mb-8 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -80,7 +64,7 @@
 
     <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         <?php foreach ($pokemons as $pokemon): ?>
-            <li class="bg-white/5 rounded-lg p-4 border border-white/10 flex flex-col">
+            <li class="bg-white/5 rounded-lg p-4 border border-white/10">
                 <div class="mb-3">
                     <h2 class="font-semibold capitalize">#<?= e($pokemon->api_id) ?> · <?= e($pokemon->name) ?></h2>
                     <div class="text-xs text-white/60 capitalize">
@@ -110,17 +94,6 @@
                     <div><dt class="text-white/50">XP base</dt><dd><?= e($pokemon->base_experience ?? '—') ?></dd></div>
                     <div><dt class="text-white/50">Evolución</dt><dd><?= e($pokemon->evolution_stage ?? '—') ?></dd></div>
                 </dl>
-                <?php if (auth()->check()): ?>
-                    <div class="mt-4 flex gap-2 border-t border-white/10 pt-3">
-                        <a href="<?= e(route('pokemons.edit', $pokemon)) ?>" class="flex-1 rounded bg-white/10 px-3 py-1.5 text-center text-sm hover:bg-white/20">Editar</a>
-                        <form method="POST" action="<?= e(route('pokemons.destroy', $pokemon)) ?>" class="flex-1"
-                              onsubmit="return confirm('¿Eliminar a <?= e(addslashes($pokemon->name)) ?>?')">
-                            <?= csrf_field() ?>
-                            <?= method_field('DELETE') ?>
-                            <button class="w-full rounded bg-red-600/80 px-3 py-1.5 text-sm hover:bg-red-500">Eliminar</button>
-                        </form>
-                    </div>
-                <?php endif; ?>
             </li>
         <?php endforeach; ?>
     </ul>
