@@ -2,6 +2,7 @@
 set -e
 
 # .env y clave de la aplicación (se genera una nueva en cada arranque: solo afecta a las sesiones)
+php artisan config:clear --no-interaction >/dev/null 2>&1 || true
 [ -f .env ] || cp .env.example .env
 grep -q '^APP_KEY=base64:' .env || php artisan key:generate --force --no-interaction
 
