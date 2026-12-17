@@ -2,7 +2,7 @@
 
 Pokédex de primera generación hecha con Laravel. Los 151 Pokémon se importan desde la [PokeAPI](https://pokeapi.co/) a la base de datos y se muestran con paginación, filtros por tipo y fase evolutiva, y búsqueda por nombre.
 
-**Demo:** próximamente en Render
+**Demo:** https://pokedex-laravel.onrender.com/pokemons
 
 > La demo corre en el plan gratuito de Render: si lleva un rato sin visitas, la primera carga puede tardar unos 30-50 segundos.
 
